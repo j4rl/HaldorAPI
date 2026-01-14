@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haldor Status</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="hero" data-reveal>
+    <div>
+      <p class="eyebrow">Status overview</p>
+      <h1>Haldor AB service pulse</h1>
+      <p class="lead">Live signal from the public status API.</p>
+    </div>
+    <div class="status-pill" id="page-status">Loading...</div>
+  </header>
+
+  <main>
+    <div class="error" id="error-banner" role="status" aria-live="polite" hidden></div>
+
+    <section class="grid" data-reveal>
+      <article class="card">
+        <h2>Platform</h2>
+        <div class="meta">
+          <div>
+            <p class="label">Name</p>
+            <p class="value" id="page-name">-</p>
+          </div>
+          <div>
+            <p class="label">Homepage</p>
+            <a class="value link" id="page-url" href="#" target="_blank" rel="noreferrer">-</a>
+          </div>
+        </div>
+      </article>
+      <article class="card accent">
+        <h2>Live snapshot</h2>
+        <p class="value" id="last-updated">Waiting for data...</p>
+        <p class="label">Auto-refresh every 60 seconds</p>
+      </article>
+    </section>
+
+    <section class="section" data-reveal>
+      <div class="section-head">
+        <h2>Active incidents</h2>
+        <span class="count" id="incident-count">0</span>
+      </div>
+      <div class="stack" id="incidents"></div>
+    </section>
+
+    <section class="section" data-reveal>
+      <div class="section-head">
+        <h2>Active maintenance</h2>
+        <span class="count" id="maintenance-count">0</span>
+      </div>
+      <div class="stack" id="maintenance"></div>
+    </section>
+
+    <section class="section" data-reveal>
+      <div class="section-head">
+        <h2>Components</h2>
+        <span class="count" id="component-count">0</span>
+      </div>
+      <div class="grid components" id="components"></div>
+    </section>
+
+    <section class="section" data-reveal>
+      <div class="footer-card">
+        <div>
+          <h3>Need deeper details?</h3>
+          <p>Open the full status page for timelines and history.</p>
+        </div>
+        <a class="cta" id="status-link" href="https://status.haldor.se" target="_blank" rel="noreferrer">View status page</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
